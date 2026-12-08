@@ -1,21 +1,72 @@
-/* Copilot prompt used for this stylesheet: Help me make this website aesthetically pleasing yet visually accessible in the design and in the way content is presented to users. All text should be easily legible, with a bare minimum font size of 16px. Images should not remain oversized, and all text should be left-aligned, to state a few best practices. I would personally like the basic serif font and clear gaps between sections. */
+/* Personal portfolio stylesheet.
+   Light theme is the default. Dark theme follows the visitor's system setting,
+   and the Theme button in the header lets them switch either way (saved in the browser).
+   All colors live in the variables below so both themes stay in sync. */
 
-/* Base (mobile first) and default light theme */
+:root {
+    color-scheme: light;
+    --bg: #f4f2ee;
+    --fg: #000000;
+    --muted: #4a4a4a;
+    --line: #cfcbc4;
+    --control-line: #8c8c8c;
+    --footer-bg: #e9e6e0;
+    --modal-bg: rgba(244, 242, 238, 0.97);
+    --nav-active-bg: #000000;
+    --nav-active-fg: #f4f2ee;
+    --hover: #555555;
+    --text-size: 1.0625rem;
+    --heading-size: 1.75rem;
+}
+
+/* Dark theme: system setting, unless the visitor picked light */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #000000;
+        --fg: #f2f2f2;
+        --muted: #c8c8c8;
+        --line: #2b2b2b;
+        --control-line: #4a4a4a;
+        --footer-bg: #0a0a0a;
+        --modal-bg: rgba(0, 0, 0, 0.97);
+        --nav-active-bg: #ffffff;
+        --nav-active-fg: #000000;
+        --hover: #bdbdbd;
+    }
+}
+
+/* Dark theme: visitor picked dark */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #000000;
+    --fg: #f2f2f2;
+    --muted: #c8c8c8;
+    --line: #2b2b2b;
+    --control-line: #4a4a4a;
+    --footer-bg: #0a0a0a;
+    --modal-bg: rgba(0, 0, 0, 0.97);
+    --nav-active-bg: #ffffff;
+    --nav-active-fg: #000000;
+    --hover: #bdbdbd;
+}
+
+/* Base (mobile first) */
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    background-color: #f4f2ee;
-    color: #000000;
+    background-color: var(--bg);
+    color: var(--fg);
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 1.0625rem;
+    font-size: var(--text-size);
     line-height: 1.7;
 }
 
 a {
-    color: #000000;
+    color: var(--fg);
 }
 
 img {
@@ -29,28 +80,14 @@ h1,
 h2,
 h3 {
     clear: both;
-    margin: 0;
-    color: #000000;
+    margin: 0 0 1.25rem;
+    color: var(--fg);
     font-weight: normal;
     line-height: 1.25;
 }
 
-h1 {
-    margin-bottom: 1.25rem;
-    font-size: 2rem;
-}
-
-h2 {
-    margin-bottom: 1.25rem;
-    font-size: 1.75rem;
-}
-
-h3 {
-    margin-bottom: 0.875rem;
-    font-size: 1.5rem;
-}
-
 p {
+    max-width: 44rem;
     margin-top: 0;
     margin-bottom: 1.25rem;
 }
@@ -64,25 +101,17 @@ p {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
     gap: 0.75rem;
     max-width: 62rem;
     margin: 0 auto;
     padding: 1.25rem 1.25rem 0;
 }
 
-@media (min-width: 900px) {
-    .site-header {
-        border-bottom: 1px solid #cfcbc4;
-    }
-}
-
 .site-title {
     flex: 1 1 0;
     min-width: 0;
+    max-width: none;
     margin: 0;
-    color: #000000;
-    font-size: 1.9rem;
     font-weight: bold;
     line-height: 1.15;
 }
@@ -92,8 +121,8 @@ p {
 }
 
 .site-navigation {
+    order: 5;
     flex: 1 1 100%;
-    max-width: none;
     padding-bottom: 1.25rem;
 }
 
@@ -108,31 +137,44 @@ p {
 
 .navigation-links a {
     display: block;
-    padding: 0.375rem 0;
-    color: #4a4a4a;
-    font-size: 1.375rem;
+    padding: 0.5rem 0;
+    color: var(--muted);
     text-decoration: none;
 }
 
 .navigation-links .current-page {
-    color: #000000;
+    color: var(--fg);
     font-weight: bold;
 }
 
-/* Interactivity buttons: plain icons, not default browser buttons */
+/* Plain icon buttons */
 .menu-button,
 .close-button {
-    min-width: 2.5rem;
+    min-width: 2.75rem;
     min-height: 2.75rem;
     margin: 0;
     padding: 0;
     border: none;
     background: none;
-    color: #000000;
+    color: var(--fg);
     font-family: inherit;
-    font-size: 2rem;
     line-height: 1;
     text-align: center;
+    cursor: pointer;
+}
+
+/* Theme button */
+.theme-button {
+    min-height: 2.5rem;
+    margin: 0;
+    padding: 0.375rem 0.9rem;
+    border: 1px solid var(--control-line);
+    border-radius: 999px;
+    background: none;
+    color: var(--fg);
+    font-family: inherit;
+    line-height: 1.3;
+    white-space: nowrap;
     cursor: pointer;
 }
 
@@ -147,8 +189,7 @@ p {
     display: flex;
     flex-direction: column;
     gap: 1.75rem;
-    margin-top: 1.75rem;
-    margin-bottom: 2.5rem;
+    margin: 1.75rem 0 2.5rem;
 }
 
 .hero-picture img {
@@ -156,17 +197,13 @@ p {
     margin: 0 auto;
 }
 
-.hero-text p:last-child {
+.hero-text p:last-child,
+.page-introduction p:last-child {
     margin-bottom: 0;
 }
 
 .page-introduction {
-    margin-top: 1.75rem;
-    margin-bottom: 2.5rem;
-}
-
-.page-introduction p:last-child {
-    margin-bottom: 0;
+    margin: 1.75rem 0 2.5rem;
 }
 
 .story-section,
@@ -180,10 +217,18 @@ p {
 .creativity-section {
     margin-bottom: 2.5rem;
     padding-top: 2rem;
-    border-top: 1px solid #cfcbc4;
+    border-top: 1px solid var(--line);
 }
 
-/* Entries and stories hold their content */
+/* Small label above a group of entries, so it never competes with the entry headings */
+.section-label {
+    margin: 0 0 0.5rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* Entries */
 .story,
 .entry {
     overflow: auto;
@@ -193,41 +238,34 @@ p {
 .entry-list {
     display: flex;
     flex-direction: column;
-    gap: 2.5rem;
+    gap: 2.75rem;
     margin-top: 1.5rem;
 }
 
-.entry h3 {
-    margin-bottom: 1.5rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid #cfcbc4;
+.entry > h2,
+.entry > h3 {
+    margin-bottom: 0.5rem;
 }
 
-.story h3 {
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid #cfcbc4;
-}
-
-/* Role line under an entry title: job title, dates, place */
 .entry-meta {
-    margin: -0.75rem 0 1.25rem;
-    color: #4a4a4a;
-    font-size: 1rem;
+    margin: 0 0 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
     line-height: 1.4;
+}
+
+.entry > h2:not(:has(+ .entry-meta)),
+.entry > h3:not(:has(+ .entry-meta)) {
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line);
 }
 
 .photo {
     margin: 0 0 1.25rem;
 }
 
-.photo figcaption {
-    margin-top: 0.5rem;
-    color: #333333;
-    font-size: 1rem;
-    line-height: 1.4;
-}
-
-/* A photo and the paragraphs beside it sit in one row */
 .pair {
     display: flex;
     flex-direction: column;
@@ -238,7 +276,7 @@ p {
     margin-bottom: 0;
 }
 
-/* Lists and cards */
+/* Lists */
 .involvement-heading {
     margin-top: 1.5rem;
 }
@@ -258,62 +296,99 @@ p {
 .skill-list {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    gap: 1.75rem;
     margin-top: 1.5rem;
-}
-
-.skill-card {
-    padding: 0;
 }
 
 .skill-card h3 {
     margin-bottom: 0.5rem;
 }
 
-.skill-card p {
-    margin-bottom: 0;
-}
-
-/* View Details: sits under the last paragraph of every entry, on the right (opens the modal in the final milestone) */
+/* View Details: left aligned under the entry text */
 .entry-actions {
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-start;
     clear: both;
-    margin-top: 1rem;
+    margin-top: 1.25rem;
 }
 
 .view-details-button {
+    min-height: 2.5rem;
     margin: 0;
-    padding: 0.375rem 0;
-    border: none;
+    padding: 0.375rem 1.1rem;
+    border: 1px solid var(--control-line);
+    border-radius: 999px;
     background: none;
-    color: #333333;
+    color: var(--fg);
     font-family: inherit;
-    font-size: 1rem;
-    line-height: 1.4;
-    text-decoration: underline;
+    line-height: 1.3;
     cursor: pointer;
+}
+
+/* Stats */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem 1.5rem;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.stats li {
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+}
+
+.stat-number {
+    display: block;
+    font-weight: normal;
+    line-height: 1.1;
+}
+
+.stat-label {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--muted);
+    line-height: 1.4;
+}
+
+/* Oval tags */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.chips li {
+    margin: 0;
+    padding: 0.375rem 0.9rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    line-height: 1.3;
 }
 
 /* Links and closing sections */
 .text-link {
     display: inline-block;
-    padding: 0.25rem 0;
-    color: #000000;
-    text-decoration: underline;
+    padding: 0.5rem 0;
 }
 
 .closing-section {
     padding-top: 2rem;
     padding-bottom: 3rem;
-    border-top: 1px solid #cfcbc4;
+    border-top: 1px solid var(--line);
 }
 
 /* Footer */
 .site-footer {
     padding: 2rem 1.25rem;
-    border-top: 1px solid #cfcbc4;
-    background-color: #e9e6e0;
+    border-top: 1px solid var(--line);
+    background-color: var(--footer-bg);
 }
 
 .footer-content {
@@ -324,16 +399,14 @@ p {
     margin: 0 auto;
 }
 
-.footer-heading {
+.footer-heading,
+.footer-text {
+    max-width: none;
     margin-bottom: 0.375rem;
-    color: #000000;
-    font-size: 1.5rem;
 }
 
 .footer-text {
-    margin-bottom: 0;
-    color: #333333;
-    font-size: 1rem;
+    color: var(--muted);
 }
 
 .footer-links {
@@ -346,12 +419,11 @@ p {
     max-width: 62rem;
     margin: 1.5rem auto 0;
     padding-top: 1.125rem;
-    border-top: 1px solid #cfcbc4;
-    color: #333333;
-    font-size: 1rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
 }
 
-/* Modal: the dialog fills the window and the page shows through its tinted background */
+/* Modal */
 .modal {
     width: 100%;
     max-width: none;
@@ -360,8 +432,8 @@ p {
     margin: 0;
     padding: 0;
     border: none;
-    background-color: rgba(244, 242, 238, 0.95);
-    color: #000000;
+    background-color: var(--modal-bg);
+    color: var(--fg);
 }
 
 .modal-content {
@@ -381,71 +453,47 @@ p {
 }
 
 .modal-title {
-    margin-bottom: 0.875rem;
     padding-right: 3rem;
-    font-size: 1.625rem;
 }
 
 .modal-text {
     margin-bottom: 0;
 }
 
-/* Coarse pointers (touchscreens): larger touch targets */
-@media (pointer: coarse) {
-
-    .menu-button,
-    .close-button {
-        min-width: 2.75rem;
-        min-height: 3rem;
-    }
-
-    .navigation-links a {
-        padding-top: 0.5rem;
-        padding-bottom: 0.625rem;
-    }
-
-    .text-link {
-        padding-top: 0.625rem;
-        padding-bottom: 0.625rem;
-    }
-
-    .view-details-button {
-        min-height: 2.75rem;
-        padding-left: 0.5rem;
-    }
+/* Keyboard focus */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
 }
 
-/* Fine pointers (mouse and trackpad): hover feedback */
+/* Hover (mouse and trackpad) */
 @media (pointer: fine) {
 
     .menu-button:hover,
-    .close-button:hover {
-        color: #555555;
-    }
-
+    .close-button:hover,
+    .text-link:hover,
     .navigation-links a:hover {
-        color: #000000;
+        color: var(--hover);
     }
 
-    .text-link:hover {
-        color: #555555;
-    }
-
-    .view-details-button:hover {
-        color: #000000;
+    .view-details-button:hover,
+    .theme-button:hover {
+        border-color: var(--fg);
     }
 }
 
-/* Medium screens: photos start wrapping with the text */
+/* Touch screens: larger targets */
+@media (pointer: coarse) {
+
+    .view-details-button,
+    .theme-button {
+        min-height: 2.75rem;
+    }
+}
+
+/* 600px and up: photos sit beside the text */
 @media (min-width: 600px) {
-    .site-title {
-        font-size: 2.25rem;
-    }
-
-    h1 {
-        font-size: 2.25rem;
-    }
-
     .pair {
         flex-direction: row;
         align-items: flex-start;
@@ -471,29 +519,28 @@ p {
     }
 }
 
-/* Wide screens */
+@media (min-width: 640px) {
+    .stats {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* 900px and up: name left, oval navigation right */
 @media (min-width: 900px) {
-    body {
-        font-size: 1.125rem;
-    }
-
-    h1 {
-        font-size: 2.75rem;
-    }
-
-    h2 {
-        font-size: 2rem;
-    }
-
-    /* Name on the left, navigation bar on the right, one line under the whole row */
     .site-header {
         flex-wrap: nowrap;
-        gap: 1.5rem;
-        padding: 1.75rem 2rem;
+        gap: 1rem;
+        padding: 1.75rem 2rem 1.25rem;
+        border-bottom: 1px solid var(--line);
     }
 
     .site-title {
-        flex: 0 0 auto;
+        flex: 1 1 auto;
+    }
+
+    .name-break {
+        display: inline-block;
+        white-space: nowrap;
     }
 
     .menu-button {
@@ -501,31 +548,33 @@ p {
     }
 
     .site-navigation {
+        order: 2;
         flex: 0 0 auto;
         padding-bottom: 0;
     }
 
+    .theme-button {
+        order: 3;
+    }
+
     .navigation-links {
         flex-direction: row;
-        gap: 0.5rem;
+        align-items: center;
+        gap: 0.25rem;
     }
 
     .navigation-links a {
-        padding: 0.625rem 0.875rem;
-        border: 1px solid #8c8c8c;
+        padding: 0.5rem 1rem;
         border-radius: 999px;
-        font-size: 1rem;
-        text-align: center;
     }
 
     .navigation-links .current-page {
-        border-color: #000000;
-        background-color: #000000;
-        color: #f4f2ee;
+        background-color: var(--nav-active-bg);
+        color: var(--nav-active-fg);
     }
 
     .navigation-links .current-page:hover {
-        color: #f4f2ee;
+        color: var(--nav-active-fg);
     }
 
     .page-content {
@@ -536,12 +585,11 @@ p {
         flex-direction: row;
         align-items: center;
         gap: 3rem;
-        margin-top: 2.5rem;
-        margin-bottom: 3.5rem;
+        margin: 2.5rem 0 3.5rem;
     }
 
     .hero-picture {
-        flex: 0 0 48%;
+        flex: 0 0 44%;
     }
 
     .hero-picture img {
@@ -553,8 +601,7 @@ p {
     }
 
     .page-introduction {
-        margin-top: 2.5rem;
-        margin-bottom: 3.5rem;
+        margin: 2.5rem 0 3.5rem;
     }
 
     .story-section,
@@ -574,7 +621,6 @@ p {
         gap: 3.5rem;
     }
 
-    /* Photo widths: each photo is sized to match the text beside it */
     .pair .photo-nativity {
         flex-basis: 44%;
     }
@@ -629,252 +675,22 @@ p {
     }
 }
 
-/* Copilot prompt used for the dark color scheme: Help me add a dark color scheme to this light website using the prefers-color-scheme media query. Keep the same serif design and layout. Use a black background with white text, keep every text and link color easy to read with strong contrast, and restyle the navigation, buttons, footer, borders, and modal so they look professional and match the rest of the site. */
-@media (prefers-color-scheme: dark) {
-    body {
-        background-color: #000000;
-        color: #f2f2f2;
-    }
-
-    a,
-    h1,
-    h2,
-    h3,
-    .site-title,
-    .menu-button,
-    .close-button,
-    .text-link,
-    .footer-heading {
-        color: #ffffff;
-    }
-
-    .site-header {
-        border-bottom-color: #2b2b2b;
-    }
-
-    .story-section,
-    .education-section,
-    .cornell-section,
-    .communication-section,
-    .experience-section,
-    .skills-section,
-    .certifications-section,
-    .community-section,
-    .creativity-section,
-    .closing-section,
-    .site-footer,
-    .copyright {
-        border-top-color: #2b2b2b;
-    }
-
-    .entry h3,
-    .story h3 {
-        border-bottom-color: #2b2b2b;
-    }
-
-    .navigation-links a {
-        color: #a6a6a6;
-    }
-
-    .navigation-links .current-page {
-        color: #ffffff;
-    }
-
-    .entry-meta,
-    .view-details-button {
-        color: #bdbdbd;
-    }
-
-    .photo figcaption,
-    .footer-text,
-    .copyright {
-        color: #d6d6d6;
-    }
-
-    .site-footer {
-        background-color: #0a0a0a;
-    }
-
-    .modal {
-        background-color: rgba(0, 0, 0, 0.95);
-        color: #f2f2f2;
-    }
-
-    .menu-button:hover,
-    .close-button:hover,
-    .text-link:hover {
-        color: #bdbdbd;
-    }
-
-    .navigation-links a:hover,
-    .view-details-button:hover {
-        color: #ffffff;
-    }
+/* Two font sizes only, text and headings. Stat numbers are the one exception. */
+body *,
+body button {
+    font-size: var(--text-size) !important;
 }
 
-/* Dark color scheme on wide screens: the navigation bar pills */
-@media (prefers-color-scheme: dark) and (min-width: 900px) {
-    .navigation-links a {
-        border-color: #3a3a3a;
-    }
-
-    .navigation-links .current-page {
-        border-color: #ffffff;
-        background-color: #ffffff;
-        color: #000000;
-    }
-
-    .navigation-links .current-page:hover {
-        color: #000000;
-    }
+body h1,
+body h2,
+body h3,
+body h4,
+body .site-title,
+body .modal-title,
+body .site-title .name-break {
+    font-size: var(--heading-size) !important;
 }
 
-/* ---- Kept from the earlier personal site ---- */
-
-/* Wide screens: name on the left, oval nav buttons on the right */
-@media (min-width: 900px) {
-    .site-header {
-        flex-wrap: nowrap;
-        padding-bottom: 1.25rem;
-    }
-
-    .site-title {
-        flex: 0 1 auto;
-        font-size: 1.35rem;
-    }
-
-    .name-break {
-        display: inline;
-    }
-
-    .site-navigation {
-        flex: 0 0 auto;
-        padding-bottom: 0;
-    }
-
-    .site-navigation .navigation-links {
-        flex-direction: row;
-        align-items: center;
-        gap: 0.25rem;
-    }
-
-    .site-navigation .navigation-links a {
-        padding: 0.5rem 1rem;
-        border: 0;
-        border-radius: 999px;
-        background: transparent;
-        color: #4a4a4a;
-        font-size: 1rem;
-    }
-
-    .site-navigation .navigation-links a:hover {
-        color: #000000;
-    }
-
-    .site-navigation .navigation-links .current-page {
-        background: rgba(0, 0, 0, 0.08);
-        color: #000000;
-        font-weight: bold;
-    }
+body .stat-number {
+    font-size: 1.75rem !important;
 }
-
-/* Row of big numbers. Two across on phones, four across on wider screens. */
-.stats {
-    list-style: none;
-    margin: 2.75rem 0 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.75rem 1.5rem;
-}
-
-.stats li {
-    margin: 0;
-    padding-top: 1rem;
-    border-top: 1px solid #cfcbc4;
-}
-
-.stat-number {
-    display: block;
-    color: #000000;
-    font-size: clamp(2rem, 1.5rem + 2vw, 2.75rem);
-    font-weight: bold;
-    line-height: 1.1;
-}
-
-.stat-label {
-    display: block;
-    margin-top: 0.35rem;
-    color: #4a4a4a;
-    font-size: 1rem;
-    line-height: 1.4;
-}
-
-@media (min-width: 640px) {
-    .stats {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-}
-
-/* Oval skill and class tags */
-.chips {
-    list-style: none;
-    margin: 0.75rem 0 0;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-.chips li {
-    margin: 0;
-    padding: 0.375rem 0.9rem;
-    border: 1px solid #cfcbc4;
-    border-radius: 999px;
-    color: #000000;
-    font-size: 1rem;
-    line-height: 1.3;
-}
-
-/* Dark theme for the kept pieces */
-@media (prefers-color-scheme: dark) {
-    .stats li {
-        border-top-color: #2b2b2b;
-    }
-
-    .stat-number {
-        color: #ffffff;
-    }
-
-    .stat-label {
-        color: #d0d0d0;
-    }
-
-    .chips li {
-        border-color: #3a3a3a;
-        color: #ffffff;
-    }
-}
-
-@media (min-width: 900px) and (prefers-color-scheme: dark) {
-    .site-navigation .navigation-links a {
-        color: #c8c8c8;
-    }
-
-    .site-navigation .navigation-links a:hover {
-        color: #ffffff;
-    }
-
-    .site-navigation .navigation-links .current-page {
-        background: rgba(255, 255, 255, 0.14);
-        color: #ffffff;
-    }
-}
-
-
-/* Two font sizes only: headings and text. Numbers are the one exception. */
-:root { --text-size: 1.0625rem; --heading-size: 1.75rem; }
-body *, body button { font-size: var(--text-size) !important; }
-body h1, body h2, body h3, body h4, body .site-title, body .modal-title { font-size: var(--heading-size) !important; }
-body .stat-number { font-size: 1.75rem !important; font-weight: normal !important; }
-body .site-title .name-break { font-size: var(--heading-size) !important; }

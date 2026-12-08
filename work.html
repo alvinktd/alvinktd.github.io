@@ -4,13 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="description" content="Work experience, education, and skills of Alvin Kwame Tete-Djawu, from a family food business to revenue operations and consulting.">
     <title>Work and Impact | Alvin Kwame Tete-Djawu</title>
+    <script>try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") { document.documentElement.setAttribute("data-theme", t); } } catch (e) { }</script>
     <link rel="stylesheet" type="text/css" href="styles/site.css">
 </head>
 
 <body>
     <header id="site-header" class="site-header">
         <p id="site-title" class="site-title">Alvin Kwame <span class="name-break">Tete-Djawu</span></p>
+        <button id="theme-toggle" class="theme-button" type="button">Dark</button>
         <button id="hamburger-button" class="menu-button" type="button" aria-label="Open menu">☰</button>
         <button id="close-menu-button" class="menu-button hidden" type="button" aria-label="Close menu">✕</button>
         <nav id="site-nav" class="site-nav site-navigation hidden">
@@ -25,13 +29,13 @@
     <main class="page-content">
         <section class="page-introduction">
             <h1>Work and Impact</h1>
-            <p>Every job I've had taught me something about how businesses run, how people work together, and how important efficient systems are. I started in my family's food business, and since then I've worked in sales, research, operations, and data. Across all of it, I do the same thing, which is find where something is stuck, build a simple plan to fix it, and check that it worked, and that's what I want to keep doing in product and strategy.</p>
-        <ul class="stats">
-        <li><span class="stat-number">8x</span><span class="stat-label">revenue growth at Pinch of Africa, $7K to $56K</span></li>
-        <li><span class="stat-number">70+</span><span class="stat-label">event bookings, up from 17</span></li>
-        <li><span class="stat-number">294</span><span class="stat-label">net-new accounts surfaced at OpenSesame</span></li>
-        <li><span class="stat-number">50+</span><span class="stat-label">students mentored at a time</span></li>
-        </ul>
+            <p>I learned how a business runs at a festival grill in Worcester, working the cash register beside my mom, and every role since has taught the same lesson from a different angle, which is to find where something is stuck, build the simplest plan that frees it, and check that it worked. That habit is what I want to bring to product and strategy.</p>
+            <ul class="stats">
+                <li><span class="stat-number">8x</span><span class="stat-label">revenue growth at Pinch of Africa, $7K to $56K</span></li>
+                <li><span class="stat-number">70+</span><span class="stat-label">catering events a year, up from 17</span></li>
+                <li><span class="stat-number">294</span><span class="stat-label">net-new accounts surfaced at OpenSesame</span></li>
+                <li><span class="stat-number">1,000+</span><span class="stat-label">student-athletes outfitted on schedule</span></li>
+            </ul>
         </section>
 
         <section class="experience-section">
@@ -40,30 +44,30 @@
                 <section class="entry">
                     <h3>Pinch of Africa</h3>
                     <p class="entry-meta">Growth and Operations Associate, Aug 2020 to Jan 2026, Worcester, MA</p>
-                    <p>Pinch of Africa is my family's food business, and by the grace of God I helped grow it for more than five years. My mom built it while working overnight shifts, and in the summers I ran the grill and the cash register at our festival stands. When I started, our yearly revenue was about $7K, and over four years it grew 8x to $56K. Much of that growth came from small fixes, as I rebuilt our pricing, tightened how the kitchen ran, and made things better for customers from their first order to their next one.</p>
-                    <p>Catering grew the most, from 17 events a year to more than 70, after I expanded our capacity and started tracking every lead, schedule, and follow-up in a CRM. I also built an Excel model for our costs and inventory so we could back up our decisions with consistent KPI reports. Then we went national, and I led the go-to-market plan and built the shipping and logistics end to end to get 5 products to customers in more than 10 states.</p>
+                    <p>Pinch of Africa began with my mom cooking in our kitchen to feed our family, and over more than five years I helped it grow into a regional food business. Yearly revenue climbed from about $7K to $56K, an 8x gain in four years, and most of it came from small fixes like rebuilding our pricing, tightening how the kitchen ran, and following each customer from a first order to the next one. In the summers I ran the grill and the cash register at our festival stands.</p>
+                    <p>Catering grew the most, from 17 events a year to more than 70, after I expanded our capacity and started tracking every lead, schedule, and follow-up in a CRM. I also built an Excel model for our costs and inventory so our decisions rested on consistent KPI reports, and when we went national, I led the go-to-market plan and built the shipping and logistics end to end to get 5 products to customers in more than 10 states.</p>
                     <div class="entry-actions">
-                        <button id="view-details-pinch" class="view-details-button" type="button">View Details</button>
+                        <button id="view-details-pinch" class="view-details-button" type="button" data-modal="modal-pinch">View Details</button>
                     </div>
                 </section>
 
                 <section class="entry">
                     <h3>Cornell Consulting</h3>
                     <p class="entry-meta">Analyst, Feb 2026 to Present, Ithaca, NY</p>
-                    <p>Cornell Consulting is a student club, but we work with real companies, and I'm an analyst on two of those projects. On the first, our client was a Fortune 50 logistics company, and I did market research across the U.S., Canada, and the EU and wrote more than 20 pages on policy, legal, ethics, and strategy to help them think through expanding their platform.</p>
+                    <p>Cornell Consulting is a student club that works with real companies, and I'm an analyst on two of those projects. For our first client, a Fortune 50 logistics company, I researched markets across the U.S., Canada, and the EU and wrote more than 20 pages on policy, legal, ethics, and strategy to help them think through expanding their platform.</p>
                     <div class="pair pair-right">
                         <figure class="photo photo-team">
                             <picture>
                                 <img src="images/ccnme.jpg" alt="Cornell Consulting team">
                             </picture>
-        </figure>
+                        </figure>
                         <div class="pair-text">
-                            <p>I also helped shape the requirements and proof-of-concept ideas for customs clearance and predictive analytics, which was the product strategy side of the project, and I interviewed stakeholders and presented our transportation optimization and data platform recommendations to their executives at the end.</p>
-                            <p>This semester, I'm working with a new restaurant in Ithaca on its social media and brand strategy, where I'm building a content calendar and brand voice guidelines, and I'm building the restaurant a new website, which puts the web development skills I'm learning in class to work on a real business. I also help recruit new interns for the club. The goal is to get more people in town to know about the restaurant and come through the door.</p>
+                            <p>I also helped shape requirements and proof-of-concept ideas for customs clearance and predictive analytics, interviewed stakeholders, and presented our transportation optimization and data platform recommendations to their executives at the end.</p>
+                            <p>This semester I'm working with a new restaurant in Ithaca on social media and brand strategy, building a content calendar, brand voice guidelines, and a new website that puts my web development coursework to work on a real business, all with one goal, getting more people in town through its door. I also help recruit new interns for the club.</p>
                         </div>
                     </div>
                     <div class="entry-actions">
-                        <button id="view-details-consulting" class="view-details-button" type="button">View Details</button>
+                        <button id="view-details-consulting" class="view-details-button" type="button" data-modal="modal-consulting">View Details</button>
                     </div>
                 </section>
 
@@ -75,50 +79,41 @@
                             <picture>
                                 <img src="images/osinternshoutout.jpeg" alt="OpenSesame intern spotlight">
                             </picture>
-        </figure>
+                        </figure>
                         <div class="pair-text">
-                            <p>From June to October, I was a remote revenue operations analyst intern at OpenSesame, on the Salesforce data behind the sales funnel. My first project was an account-matching model across more than 6,500 records that found 72 data fixes and 294 net-new accounts, which the team added to its pipeline. Then I combined more than 10,000 records from Salesforce and S&amp;P Capital IQ into one segmentation framework, using AI tools to clean the data for e-commerce sales targeting.</p>
+                            <p>From June to October I was a remote revenue operations analyst intern at OpenSesame, working on the Salesforce data behind the sales funnel. My first project was an account-matching model across more than 6,500 records that found 72 data fixes and 294 net-new accounts for the pipeline, and then I combined more than 10,000 records from Salesforce and S&amp;P Capital IQ into one segmentation framework, using AI tools to clean the data for e-commerce sales targeting.</p>
                         </div>
                     </div>
-                    <p>I also analyzed more than 1,400 deals with 36 histograms and 72 lead-to-opportunity benchmarks, which showed us where leads were getting stuck. My last project was my favorite, because we had a backlog of 386,000 leads and I wrote the rules for when to convert, delete, reassign, and keep watching them.</p>
+                    <p>I also analyzed more than 1,400 deals with 36 histograms and 72 lead-to-opportunity benchmarks that showed where leads were getting stuck. My favorite project came last, when a backlog of 386,000 leads needed rules for when to convert, delete, reassign, or keep watching them, and I wrote those rules.</p>
                     <div class="entry-actions">
-                        <button id="view-details-opensesame" class="view-details-button" type="button">View Details</button>
+                        <button id="view-details-opensesame" class="view-details-button" type="button" data-modal="modal-opensesame">View Details</button>
                     </div>
                 </section>
 
                 <section class="entry">
                     <h3>Cornell Athletics</h3>
                     <p class="entry-meta">Athletics Operations Assistant, Sep 2025 to Present, Ithaca, NY</p>
-                    <p>In Cornell's athletic department, I'm an operations assistant who runs apparel and uniform logistics for nine varsity programs, which means getting gear to more than 1,000 student-athletes on schedule. I also manage an 800-item equipment inventory and restock it three times a week, so daily practices and the fitness center never run out of what they need. On top of that, I handle locker, facility, and equipment requests from athletes and gym members, and my goal is that everyone gets the same quick, friendly service every time.</p>
+                    <p>In Cornell's athletic department I run apparel and uniform logistics for nine varsity programs, which means getting gear to more than 1,000 student-athletes on schedule. I also manage an 800-item equipment inventory that I restock three times a week so practices and the fitness center never run short, and I handle locker, facility, and equipment requests with the goal that every athlete and gym member gets the same quick, friendly service.</p>
                     <div class="entry-actions">
-                        <button id="view-details-athletics" class="view-details-button" type="button">View Details</button>
-                    </div>
-                </section>
-
-                <section class="entry">
-                    <h3>Project Access</h3>
-                    <p class="entry-meta">Youth Impact Initiative, Apr 2024 to Present</p>
-                    <p>Project Access is the mentoring initiative I run for first-generation and low-income students, and I'm growing it into a nonprofit. At any time, I'm working with more than 50 students through group sessions and with 20+ of them one-on-one. I built the curriculum and slides for our financial literacy and career exploration sessions, and I track feedback and attendance so each session is better than the last.</p>
-                    <div class="entry-actions">
-                        <button id="view-details-project-access" class="view-details-button" type="button">View Details</button>
+                        <button id="view-details-athletics" class="view-details-button" type="button" data-modal="modal-athletics">View Details</button>
                     </div>
                 </section>
 
                 <section class="entry">
                     <h3>Mosakowski Institute</h3>
                     <p class="entry-meta">Policy Research Intern, Summer 2024, Worcester, MA</p>
-                    <p>In the summer of 2024, I worked as a policy research intern at Clark University's Mosakowski Institute for Public Enterprise, right in Worcester, where I turned data from New England schools into governance recommendations for K-12 education policy reform. I also looked at how resources were spread across FGLI neighborhoods and found they were being misallocated. One finding stuck with me, that schools with poor websites had less published research about them and most of those schools couldn't afford to fix their sites. The gap kept feeding itself, which made the problem systemic, and that's the kind of problem I want to spend my career solving.</p>
+                    <p>In the summer of 2024 I worked as a policy research intern at Clark University's Mosakowski Institute for Public Enterprise, right in Worcester, where I turned data from New England schools into governance recommendations for K-12 education policy reform. I also looked at how resources were spread across FGLI neighborhoods and found they were being misallocated, and one finding stuck with me, that schools with poor websites had less published research about them and most of those schools couldn't afford to fix their sites. The gap kept feeding itself, which made the problem systemic, and that is the kind of problem I want to spend my career solving.</p>
                     <div class="entry-actions">
-                        <button id="view-details-mosakowski" class="view-details-button" type="button">View Details</button>
+                        <button id="view-details-mosakowski" class="view-details-button" type="button" data-modal="modal-mosakowski">View Details</button>
                     </div>
                 </section>
 
                 <section class="entry">
                     <h3>Masterman's</h3>
                     <p class="entry-meta">Business Intern, Summer 2023, Auburn, MA</p>
-                    <p>In the summer of 2023, I was a business intern at Masterman's in Auburn, Massachusetts, a family-owned safety and industrial supply company, where I did door-to-door sales and helped with outreach as part of the team. The best part was being mentored by business professionals, and I came away with a clearer picture of how a team handles outreach, follow-up, and selling, and I learned that you only get a yes if you're willing to knock.</p>
+                    <p>In the summer of 2023 I was a business intern at Masterman's in Auburn, Massachusetts, a family-owned safety and industrial supply company, where I did door-to-door sales and helped with outreach as part of the team. Business professionals mentored me there, and I came away with a clearer picture of how a team handles outreach, follow-up, and selling, and with the lesson that you only get a yes if you're willing to knock.</p>
                     <div class="entry-actions">
-                        <button id="view-details-mastermans" class="view-details-button" type="button">View Details</button>
+                        <button id="view-details-mastermans" class="view-details-button" type="button" data-modal="modal-mastermans">View Details</button>
                     </div>
                 </section>
 
@@ -126,9 +121,9 @@
                     <h3>Kohl's</h3>
                     <p class="entry-meta">Sales Associate, started Dec 2023</p>
                     <p>I started at Kohl's in December 2023 as a seasonal sales associate in the shoe and apparel department and moved to part-time after the holiday season. I focused on turning people who were just browsing into repeat customers by starting conversations early, and one older customer even brought me cookies she baked in the air fryer I helped her buy.</p>
-                    <p>I also lined up floor coverage, inventory, and visual merchandising with each promotion to help the store hit its KPI targets. In March 2024, I was named Employee of the Month for reliability and the revenue I brought in, and I'm honored to be the second youngest person in the store's history to earn it.</p>
+                    <p>I also lined up floor coverage, inventory, and visual merchandising with each promotion to help the store hit its KPI targets. In March 2024 I was named Employee of the Month for reliability and the revenue I brought in, and I'm honored to be the second youngest person in the store's history to earn it.</p>
                     <div class="entry-actions">
-                        <button id="view-details-kohls" class="view-details-button" type="button">View Details</button>
+                        <button id="view-details-kohls" class="view-details-button" type="button" data-modal="modal-kohls">View Details</button>
                     </div>
                 </section>
             </div>
@@ -137,17 +132,17 @@
         <section class="education-section">
             <h2>Education</h2>
             <p>Cornell University, Cornell Dyson, expected May 2029. I'm earning a B.S. in Applied Economics and Management with a Business Analytics concentration, and a B.S. in Information Science with a Data Science concentration.</p>
-        
+
             <ul class="chips">
-            <li>Managerial Economics</li>
-            <li>Game Theory</li>
-            <li>Cost Analysis</li>
-            <li>Statistics and Data Science</li>
-            <li>Computing in Python</li>
-            <li>Web Design and Programming</li>
-            <li>Marketing</li>
-            <li>Management Communication</li>
-            <li>Finance</li>
+                <li>Managerial Economics</li>
+                <li>Game Theory</li>
+                <li>Cost Analysis</li>
+                <li>Statistics and Data Science</li>
+                <li>Computing in Python</li>
+                <li>Web Design and Programming</li>
+                <li>Marketing</li>
+                <li>Management Communication</li>
+                <li>Finance</li>
             </ul>
         </section>
 
@@ -164,7 +159,7 @@
                 </div>
                 <div class="skill-card">
                     <h3>People</h3>
-                    <ul class="chips"><li>Mentoring</li><li>Coaching</li><li>Advising</li><li>Storytelling</li><li>Public Speaking</li><li>Written Communication</li><li>Workshop Facilitation</li><li>Team Leadership</li><li>Event Planning</li><li>Customer Service</li><li>Community Building</li><li>Cross-Cultural Communication</li><li>Nonprofit Development</li><li>Curriculum Design</li></ul>
+                    <ul class="chips"><li>Mentoring</li><li>Coaching</li><li>Advising</li><li>Storytelling</li><li>Public Speaking</li><li>Written Communication</li><li>Workshop Facilitation</li><li>Team Leadership</li><li>Event Planning</li><li>Customer Service</li><li>Community Building</li><li>Cross-Cultural Communication</li><li>Curriculum Design</li></ul>
                 </div>
                 <div class="skill-card">
                     <h3>Learning Next</h3>
@@ -175,7 +170,7 @@
 
         <section class="certifications-section">
             <h2>Licenses and Certifications</h2>
-            <p>Outside of work and class, I like picking up new skills on my own, and here are the licenses and certifications I have so far.</p>
+            <p>I like picking up new skills on my own, and these are the licenses and certifications I have earned so far.</p>
             <ol class="certification-list">
                 <li>Bloomberg Market Concepts (Bloomberg for Education)</li>
                 <li>Lean Six Sigma White Belt (Process Management International)</li>
@@ -199,7 +194,7 @@
         <button id="modal-close-pinch" class="close-button" type="button" aria-label="Close role details">✕</button>
         <div class="modal-content">
             <h2 id="modal-pinch-title" class="modal-title">Pinch of Africa</h2>
-            <p class="modal-text">Family food business I helped grow for more than five years. Yearly revenue grew from about $7K to $56K, catering grew from 17 events a year to more than 70, and I led the national launch of 5 products to customers in more than 10 states.</p>
+            <p class="modal-text">A family food business that started in our kitchen and grew over more than five years. Yearly revenue rose from about $7K to $56K, catering grew from 17 events a year to more than 70, and I led the national launch of 5 products to customers in more than 10 states.</p>
         </div>
     </dialog>
 
@@ -207,7 +202,7 @@
         <button id="modal-close-consulting" class="close-button" type="button" aria-label="Close role details">✕</button>
         <div class="modal-content">
             <h2 id="modal-consulting-title" class="modal-title">Cornell Consulting</h2>
-            <p class="modal-text">Student club that works with real companies. For a Fortune 50 logistics client, I did market research across the U.S., Canada, and the EU and wrote more than 20 pages on policy, legal, ethics, and strategy. I helped shape requirements for customs clearance and predictive analytics, and presented our recommendations to their executives. This semester, I'm building a content calendar, brand voice guidelines, and a new website for a restaurant in Ithaca.</p>
+            <p class="modal-text">A student club that works with real companies. For a Fortune 50 logistics client, I did market research across the U.S., Canada, and the EU and wrote more than 20 pages on policy, legal, ethics, and strategy. I helped shape requirements for customs clearance and predictive analytics, and I presented our recommendations to their executives. This semester I'm building a content calendar, brand voice guidelines, and a new website for a restaurant in Ithaca.</p>
         </div>
     </dialog>
 
@@ -227,14 +222,6 @@
         </div>
     </dialog>
 
-    <dialog id="modal-project-access" class="modal" aria-labelledby="modal-project-access-title">
-        <button id="modal-close-project-access" class="close-button" type="button" aria-label="Close role details">✕</button>
-        <div class="modal-content">
-            <h2 id="modal-project-access-title" class="modal-title">Project Access</h2>
-            <p class="modal-text">Mentoring initiative I run for first-generation and low-income students, and I'm growing it into a nonprofit. I work with more than 50 students in group sessions and 20+ of them one-on-one. I built the curriculum and slides for our financial literacy and career exploration sessions, and I track feedback and attendance.</p>
-        </div>
-    </dialog>
-
     <dialog id="modal-mosakowski" class="modal" aria-labelledby="modal-mosakowski-title">
         <button id="modal-close-mosakowski" class="close-button" type="button" aria-label="Close role details">✕</button>
         <div class="modal-content">
@@ -247,7 +234,7 @@
         <button id="modal-close-mastermans" class="close-button" type="button" aria-label="Close role details">✕</button>
         <div class="modal-content">
             <h2 id="modal-mastermans-title" class="modal-title">Masterman's</h2>
-            <p class="modal-text">Business intern at a family-owned safety and industrial supply company in Auburn, MA. I did door-to-door sales and helped with outreach, mentored by business professionals. I learned that you only get a yes if you're willing to knock.</p>
+            <p class="modal-text">Business intern at a family-owned safety and industrial supply company in Auburn, MA. I did door-to-door sales and helped with outreach while business professionals mentored me, and I learned that you only get a yes if you're willing to knock.</p>
         </div>
     </dialog>
 
@@ -255,7 +242,7 @@
         <button id="modal-close-kohls" class="close-button" type="button" aria-label="Close role details">✕</button>
         <div class="modal-content">
             <h2 id="modal-kohls-title" class="modal-title">Kohl's</h2>
-            <p class="modal-text">Seasonal sales associate in the shoe and apparel department who moved to part-time after the holiday season. I turned browsers into repeat customers by starting conversations early, and I lined up floor coverage, inventory, and visual merchandising with each promotion. In March 2024, I was named Employee of the Month, and I'm honored to be the second youngest person in the store's history to earn it.</p>
+            <p class="modal-text">Seasonal sales associate in the shoe and apparel department who moved to part-time after the holiday season. I turned browsers into repeat customers by starting conversations early, and I lined up floor coverage, inventory, and visual merchandising with each promotion. In March 2024 I was named Employee of the Month, and I'm honored to be the second youngest person in the store's history to earn it.</p>
         </div>
     </dialog>
 
