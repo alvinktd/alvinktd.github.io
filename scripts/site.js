@@ -1,29 +1,4 @@
-// Theme toggle, hamburger menu, and modals (jQuery)
-
-// Theme: follow the system setting until the visitor picks one
-function currentTheme() {
-    var saved = document.documentElement.getAttribute("data-theme");
-    if (saved) {
-        return saved;
-    }
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-}
-
-function updateThemeButton() {
-    var next = currentTheme() === "dark" ? "light" : "dark";
-    $("#theme-toggle").text(next === "light" ? "Light" : "Dark").attr("aria-label", "Switch to " + next + " mode");
-}
-
-$("#theme-toggle").on("click", function () {
-    var next = currentTheme() === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try {
-        localStorage.setItem("theme", next);
-    } catch (error) {
-        // Storage can be blocked. The theme still changes for this visit.
-    }
-    updateThemeButton();
-});
+// Hamburger menu and modals (jQuery)
 
 // Hamburger menu: narrow screens show the menu on demand, wide screens always show it
 function setMenu(open) {
@@ -49,10 +24,7 @@ $("#close-menu-button").on("click", function () {
     setMenu(false);
 });
 
-$(document).ready(function () {
-    updateThemeButton();
-    fitMenuToWidth();
-});
+$(document).ready(fitMenuToWidth);
 
 $(window).on("resize", fitMenuToWidth);
 
@@ -66,11 +38,4 @@ $(".view-details-button").on("click", function () {
 
 $(".close-button").on("click", function () {
     $(this).closest("dialog").get(0).close();
-});
-
-// Clicking the tinted area outside the text closes the dialog
-$("dialog").on("click", function (event) {
-    if (event.target === this) {
-        this.close();
-    }
 });

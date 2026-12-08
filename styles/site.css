@@ -1,6 +1,5 @@
 /* Personal portfolio stylesheet.
-   Light theme is the default. Dark theme follows the visitor's system setting,
-   and the Theme button in the header lets them switch either way (saved in the browser).
+   Light theme is the default. The dark theme applies when the visitor's system is in dark mode.
    All colors live in the variables below so both themes stay in sync. */
 
 :root {
@@ -19,9 +18,9 @@
     --heading-size: 1.75rem;
 }
 
-/* Dark theme: system setting, unless the visitor picked light */
+/* Dark theme: system is in dark mode */
 @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
+    :root {
         color-scheme: dark;
         --bg: #000000;
         --fg: #f2f2f2;
@@ -34,21 +33,6 @@
         --nav-active-fg: #000000;
         --hover: #bdbdbd;
     }
-}
-
-/* Dark theme: visitor picked dark */
-:root[data-theme="dark"] {
-    color-scheme: dark;
-    --bg: #000000;
-    --fg: #f2f2f2;
-    --muted: #c8c8c8;
-    --line: #2b2b2b;
-    --control-line: #4a4a4a;
-    --footer-bg: #0a0a0a;
-    --modal-bg: rgba(0, 0, 0, 0.97);
-    --nav-active-bg: #ffffff;
-    --nav-active-fg: #000000;
-    --hover: #bdbdbd;
 }
 
 /* Base (mobile first) */
@@ -87,7 +71,6 @@ h3 {
 }
 
 p {
-    max-width: 44rem;
     margin-top: 0;
     margin-bottom: 1.25rem;
 }
@@ -110,7 +93,6 @@ p {
 .site-title {
     flex: 1 1 0;
     min-width: 0;
-    max-width: none;
     margin: 0;
     font-weight: bold;
     line-height: 1.15;
@@ -163,21 +145,6 @@ p {
     cursor: pointer;
 }
 
-/* Theme button */
-.theme-button {
-    min-height: 2.5rem;
-    margin: 0;
-    padding: 0.375rem 0.9rem;
-    border: 1px solid var(--control-line);
-    border-radius: 999px;
-    background: none;
-    color: var(--fg);
-    font-family: inherit;
-    line-height: 1.3;
-    white-space: nowrap;
-    cursor: pointer;
-}
-
 /* Page layout */
 .page-content {
     max-width: 62rem;
@@ -220,12 +187,9 @@ p {
     border-top: 1px solid var(--line);
 }
 
-/* Small label above a group of entries, so it never competes with the entry headings */
-.section-label {
-    margin: 0 0 0.5rem;
-    color: var(--muted);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+.community-section,
+.creativity-section {
+    border-top: 0;
 }
 
 /* Entries */
@@ -401,7 +365,6 @@ p {
 
 .footer-heading,
 .footer-text {
-    max-width: none;
     margin-bottom: 0.375rem;
 }
 
@@ -477,8 +440,7 @@ button:focus-visible {
         color: var(--hover);
     }
 
-    .view-details-button:hover,
-    .theme-button:hover {
+    .view-details-button:hover {
         border-color: var(--fg);
     }
 }
@@ -486,8 +448,7 @@ button:focus-visible {
 /* Touch screens: larger targets */
 @media (pointer: coarse) {
 
-    .view-details-button,
-    .theme-button {
+    .view-details-button {
         min-height: 2.75rem;
     }
 }
@@ -551,10 +512,6 @@ button:focus-visible {
         order: 2;
         flex: 0 0 auto;
         padding-bottom: 0;
-    }
-
-    .theme-button {
-        order: 3;
     }
 
     .navigation-links {
@@ -672,6 +629,28 @@ button:focus-visible {
     .footer-links {
         flex-direction: row;
         gap: 1.75rem;
+    }
+}
+
+/* Community and Creativity entries flow as one continuous list, with no extra dividers or gaps */
+.community-section,
+.creativity-section {
+    margin-bottom: 0;
+    padding-top: 0;
+}
+
+.community-section {
+    margin-bottom: 2.75rem;
+}
+
+.community-section .entry-list,
+.creativity-section .entry-list {
+    margin-top: 0;
+}
+
+@media (min-width: 900px) {
+    .community-section {
+        margin-bottom: 3.5rem;
     }
 }
 
